@@ -1,0 +1,5 @@
+export { HabitantesLocalList } from './components/HabitantesLocalList'
+export { HabitanteLocalForm } from './components/HabitanteLocalForm'
+export { useHabitantesLocal, useCreateHabitanteLocal, useDeleteHabitanteLocal } from './hooks/useHabitantesLocal'
+export { habitantesLocalService } from './services/habitantes-local.service'
+export type { HabitanteLocal, CreateHabitanteLocal, UpdateHabitanteLocal, StoreHabitanteLocalPayload } from './types/habitante-local.types'

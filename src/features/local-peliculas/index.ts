@@ -1,0 +1,5 @@
+export { PeliculasLocalList } from './components/PeliculasLocalList'
+export { PeliculaLocalForm } from './components/PeliculaLocalForm'
+export { usePeliculasLocal, useCreatePeliculaLocal, useUpdatePeliculaLocal, useDeletePeliculaLocal } from './hooks/usePeliculasLocal'
+export { peliculasLocalService } from './services/peliculas-local.service'
+export type { PeliculaLocal, CreatePeliculaLocal, UpdatePeliculaLocal, StorePeliculaLocalPayload, UpdatePeliculaLocalPayload } from './types/pelicula-local.types'

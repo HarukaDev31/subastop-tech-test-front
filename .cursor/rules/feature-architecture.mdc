@@ -1,0 +1,25 @@
+---
+description: Arquitectura feature-oriented (evitar services en componentes)
+globs: "src/**/*.{ts,tsx}"
+alwaysApply: true
+---
+
+# Arquitectura feature-oriented
+
+## Capas (de fuera hacia dentro)
+
+- **UI (`components`, `app/*/page.tsx`)**: solo render + orquestación. No hablar con `services` ni con `fetch` directo.
+- **Hooks (`src/features/**/hooks`)**: consumen *usecases* y gestionan estado (React Query, forms). Pueden depender de `services` mientras migra el proyecto, pero preferir usecases.
+- **Usecases (`src/features/**/usecases`)**: reglas de negocio y casos de uso (CRUD, validaciones de dominio). No importan UI.
+- **Infra (`src/shared/infra`, `src/shared/services`)**: HTTP clients, adaptadores, mapeos DTO↔domain, configuración.
+
+## Reglas de dependencias
+
+- **Prohibido**: importar `*/services/*.service` desde componentes UI.
+- **Permitido**: UI → hooks → (usecases) → services/infra.
+- **Evitar**: imports cruzados entre features. Si dos features comparten algo, moverlo a `src/shared`.
+
+## Patrones recomendados
+
+- Autocomplete/Select options: **componente** usa `fetchOptions` que viene de un **hook** (no del service).
+- Exportar API pública por feature: `src/features/<feature>/index.ts` re-exporta hooks/components públicos.

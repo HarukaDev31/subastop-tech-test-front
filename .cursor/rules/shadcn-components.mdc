@@ -1,0 +1,12 @@
+---
+description: Comprobar shadcn antes de crear cualquier componente UI
+globs: "**/*.tsx,**/components/**/*.ts"
+alwaysApply: false
+---
+
+# Componentes UI: usar shadcn primero
+
+- **Nunca** crear un componente de UI (Select, Checkbox, Popover, Modal, etc.) sin comprobar antes si existe en shadcn/ui.
+- Consultar: [ui.shadcn.com/docs/components](https://ui.shadcn.com/docs/components)
+- Si existe: instalar con `npx shadcn@latest add <nombre>` o copiar desde la documentación. No reimplementar.
+- Crear componente propio solo cuando no exista en shadcn ni en el registry de la comunidad.

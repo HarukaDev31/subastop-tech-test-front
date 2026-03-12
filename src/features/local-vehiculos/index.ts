@@ -1,0 +1,5 @@
+export { VehiculosLocalList } from './components/VehiculosLocalList'
+export { VehiculoLocalForm } from './components/VehiculoLocalForm'
+export { useVehiculosLocal, useCreateVehiculoLocal, useDeleteVehiculoLocal } from './hooks/useVehiculosLocal'
+export { vehiculosLocalService } from './services/vehiculos-local.service'
+export type { VehiculoLocal, CreateVehiculoLocal, UpdateVehiculoLocal, StoreVehiculoLocalPayload, UpdateVehiculoLocalPayload } from './types/vehiculo-local.types'
